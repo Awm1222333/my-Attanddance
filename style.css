@@ -1,0 +1,954 @@
+/* Root variables for consistent theming across the application */
+:root {
+    --primary-color: #007bff; /* Main theme color (blue) */
+    --secondary-color: #6c757d; /* Secondary color for text and accents */
+    --success-color: #d4edda; /* Green for present status */
+    --danger-color: #f8d7da; /* Red for absent status */
+    --warning-color: #fff3cd; /* Yellow for leave status */
+    --background-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); /* Page background gradient */
+    --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Shadow for cards and tables */
+    --3d-transform: rotateX(5deg) rotateY(5deg); /* 3D tilt effect */
+    --border-radius: 15px; /* Consistent border radius */
+    --transition-speed: 0.3s; /* Animation speed */
+    --font-primary: 'Roboto', sans-serif; /* Primary font for text */
+    --font-secondary: 'Poppins', sans-serif; /* Secondary font for headings */
+    --font-size-base: 16px; /* Base font size */
+}
+
+/* Reset default browser styles for consistency */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General body styling */
+body {
+    font-family: var(--font-primary);
+    direction: rtl; /* Right-to-left for Persian */
+    text-align: right;
+    margin: 0;
+    padding: 20px;
+    background: var(--background-gradient);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    font-size: var(--font-size-base);
+}
+
+/* Header styling */
+.header {
+    background: linear-gradient(135deg, var(--primary-color), #0056b3);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    margin-bottom: 20px;
+}
+
+.header .logo {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    transition: transform 0.5s ease;
+}
+
+.header .logo:hover {
+    transform: rotate(360deg);
+}
+
+.header h1 {
+    font-family: var(--font-secondary);
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header p {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+/* Container styling */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    transform: var(--3d-transform);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.container:hover {
+    transform: rotateX(0) rotateY(0);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Section styling */
+.section {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+}
+
+/* Heading styles */
+h1, h2, h3, h4 {
+    color: var(--primary-color);
+    font-family: var(--font-secondary);
+    margin: 15px 0;
+}
+
+h1 { font-size: 2.5em; text-align: center; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); }
+h2 { font-size: 1.8em; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); }
+h3 { font-size: 1.6em; }
+h4 { font-size: 1.4em; }
+
+/* Form group styling */
+.form-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+/* Label styling */
+.form-group label {
+    font-weight: bold;
+    color: var(--secondary-color);
+    font-size: 1.1em;
+}
+
+/* Input field styling */
+.input-field {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    background: #fff;
+    transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    width: 200px;
+    margin: 5px 0;
+}
+
+/* Input focus state */
+.input-field:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+/* Select styling */
+select.input-field {
+    width: 150px;
+    cursor: pointer;
+}
+
+/* Checkbox label styling */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Table styling */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transform: scale(1);
+    transition: transform var(--transition-speed) ease;
+}
+
+/* Table hover effect */
+.data-table:hover {
+    transform: scale(1.02);
+}
+
+/* Table header and cell styling */
+.data-table th, .data-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+    font-size: 0.9em;
+    vertical-align: middle;
+}
+
+/* Table header styling */
+.data-table th {
+    background-color: var(--primary-color);
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* Attendance status colors */
+.present { background-color: var(--success-color); }
+.absent { background-color: var(--danger-color); }
+.leave { background-color: var(--warning-color); }
+
+/* Unpaid and invalid mobile styling */
+.unpaid {
+    color: red;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(255, 0, 0, 0.2);
+}
+
+.invalid-mobile {
+    color: red;
+    font-style: italic;
+}
+
+/* Button styling */
+.button {
+    padding: 12px 20px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, background-color var(--transition-speed) ease;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Button variants */
+.primary-button { background-color: var(--primary-color); color: white; }
+.secondary-button { background-color: var(--secondary-color); color: white; }
+.success-button { background-color: #28a745; color: white; }
+.warning-button { background-color: #ffc107; color: #333; }
+.danger-button { background-color: #dc3545; color: white; }
+
+/* Button hover effects */
+.button:hover { transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3); }
+.primary-button:hover { background-color: #0056b3; }
+.secondary-button:hover { background-color: #5a6268; }
+.success-button:hover { background-color: #218838; }
+.warning-button:hover { background-color: #e0a800; }
+.danger-button:hover { background-color: #c82333; }
+
+/* Button active state */
+.button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Form card styling */
+.form-card {
+    background: linear-gradient(135deg, #f9f9f9, #e9ecef);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    transform: var(--3d-transform);
+    transition: transform var(--transition-speed) ease;
+}
+
+/* Form card hover */
+.form-card:hover {
+    transform: rotateX(0) rotateY(0);
+}
+
+/* Report content styling */
+.report-content {
+    padding: 20px;
+    background: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+}
+
+/* Hide sections by default */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal styling */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    transform: scale(0.8);
+    transition: transform var(--transition-speed) ease;
+}
+
+.modal.active .modal-content {
+    transform: scale(1);
+}
+
+/* Footer styling */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: var(--border-radius);
+    margin-top: 20px;
+    box-shadow: var(--card-shadow);
+}
+
+/* Print-specific styling */
+@media print {
+    .no-print { display: none; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .container, .form-card { transform: none; box-shadow: none; }
+    body { background: #fff; }
+    .data-table { box-shadow: none; transform: none; }
+}
+
+/* Responsive design for tablets */
+@media (max-width: 1024px) {
+    .container { padding: 15px; }
+    .data-table { font-size: 0.8em; }
+    .data-table th, .data-table td { padding: 8px; }
+    .form-group { flex-direction: column; align-items: flex-start; }
+    .input-field, select.input-field { width: 100%; margin-bottom: 10px; }
+    .button { width: 100%; margin: 10px 0; }
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+    h1 { font-size: 2em; }
+    h2 { font-size: 1.5em; }
+    .data-table { font-size: 0.7em; display: block; overflow-x: auto; white-space: nowrap; }
+    select.input-field { width: 60px; }
+    .header { padding: 15px; }
+    .footer { font-size: 0.9em; }
+}
+
+/* Table cell select styling */
+.data-table td select {
+    padding: 5px;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+/* Table row hover effect */
+.data-table tr:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+    transition: background-color var(--transition-speed) ease;
+}
+
+/* Button click animation */
+.button-click {
+    animation: buttonClick 0.2s ease;
+}
+
+@keyframes buttonClick {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* Utility classes for spacing */
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-20 { margin-bottom: 20px; }
+.p-10 { padding: 10px; }
+.p-20 { padding: 20px; }
+
+/* Placeholder styling */
+.input-field::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+/* Status change animation */
+td.present, td.absent, td.leave {
+    animation: statusChange 0.3s ease;
+}
+
+@keyframes statusChange {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+/* Disabled button styling */
+.button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Report table styling */
+.report-content table {
+    margin-bottom: 20px;
+    box-shadow: var(--card-shadow);
+}
+
+/* Report headers */
+.report-content h4 {
+    color: var(--primary-color);
+    font-size: 1.5em;
+}
+
+/* Absent list headers */
+#absentList h2 {
+    color: var(--danger-color);
+}
+
+/* Table scrolling */
+.data-table {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+/* Form input spacing */
+.form-card input {
+    margin-right: 15px;
+}
+
+/* Table header styling */
+.data-table th {
+    padding: 12px;
+    font-size: 1em;
+}
+
+/* Report paragraphs */
+.report-content p {
+    font-size: 1.1em;
+    margin: 10px 0;
+    color: var(--secondary-color);
+}
+
+/* Modal button styling */
+.modal-content .button {
+    margin: 10px;
+}
+
+/* Table cell sizes */
+.data-table td {
+    min-width: 60px;
+}
+
+/* Report table headers */
+.report-content table th {
+    background-color: var(--secondary-color);
+}
+
+/* Input sizes */
+input[type="text"], input[type="time"] {
+    width: 200px;
+}
+
+/* Checkbox labels */
+.checkbox-label {
+    font-size: 1em;
+}
+
+/* Select sizes */
+select.input-field {
+    min-width: 80px;
+}
+
+/* Report table rows */
+.report-content table tr {
+    transition: background-color var(--transition-speed) ease;
+}
+
+/* Button margins */
+.button {
+    margin-right: 15px;
+}
+
+/* Absent list table headers */
+#absentTable th {
+    background-color: var(--danger-color);
+    color: #333;
+}
+
+/* Table cell padding */
+.data-table td {
+    padding: 10px;
+}
+
+/* Report headers */
+.report-content h3 {
+    color: var(--primary-color);
+    font-size: 1.8em;
+}
+
+/* Button transitions */
+.button {
+    transition: all var(--transition-speed) ease;
+}
+
+/* Main table rows */
+#studentTable tr {
+    transition: background-color var(--transition-speed) ease;
+}
+
+/* Table cell transitions */
+.data-table td {
+    transition: all var(--transition-speed) ease;
+}
+
+/* Select transitions */
+.data-table td select {
+    transition: all var(--transition-speed) ease;
+}
+
+/* Button shadows */
+.button {
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Absent list table cells */
+#absentTable td {
+    font-size: 0.9em;
+}
+
+/* Form group margins */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Main table headers */
+#studentTable th {
+    font-size: 0.9em;
+}
+
+/* Select margins */
+select.input-field {
+    margin-right: 10px;
+}
+
+/* Main table cells */
+#studentTable td {
+    font-size: 0.9em;
+}
+
+/* Button padding */
+.button {
+    padding: 12px 20px;
+}
+
+/* Report tables */
+.report-content table {
+    border-radius: var(--border-radius);
+}
+
+/* Table header colors */
+.data-table th {
+    background-color: var(--primary-color);
+}
+
+/* Absent list table headers */
+#absentTable th {
+    background-color: var(--danger-color);
+}
+
+/* Table cell colors */
+td.present, td.absent, td.leave {
+    color: #333;
+}
+
+/* Report headers */
+.report-content h3 {
+    color: var(--primary-color);
+}
+
+/* Button colors */
+.button.primary-button {
+    background-color: var(--primary-color);
+}
+
+/* Report table headers */
+.report-content table th {
+    background-color: var(--secondary-color);
+}
+
+/* Table cell borders */
+.data-table td, .data-table th {
+    border: 1px solid #ccc;
+}
+
+/* Report paragraphs */
+.report-content p {
+    margin-bottom: 15px;
+}
+
+/* Table header padding */
+.data-table th {
+    padding: 12px;
+}
+
+/* Absent list table cells */
+#absentTable td {
+    font-size: 0.9em;
+}
+
+/* Button transitions */
+.button {
+    transition: all var(--transition-speed) ease;
+}
+
+/* Main table rows */
+#studentTable tr {
+    transition: background-color var(--transition-speed) ease;
+}
+
+/* Table cell transitions */
+.data-table td {
+    transition: all var(--transition-speed) ease;
+}
+
+/* Report tables */
+.report-content table {
+    border-radius: var(--border-radius);
+}
+
+/* Input transitions */
+.input-field {
+    transition: all var(--transition-speed) ease;
+}
+
+/* Select transitions */
+.data-table td select {
+    transition: all var(--transition-speed) ease;
+}
+
+/* Button shadows */
+.button {
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Absent list table headers */
+#absentTable th {
+    padding: 12px;
+}
+
+/* Modal headers */
+.modal-content h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* Modal paragraphs */
+.modal-content p {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+}
+
+/* Modal button styling */
+.modal-content .button {
+    width: 120px;
+}
+
+/* Header logo animation */
+.header .logo {
+    display: inline-block;
+    transition: transform 0.5s ease;
+}
+
+/* Footer text */
+.footer p {
+    font-size: 1em;
+    margin: 5px 0;
+}
+
+/* Table cell alignment */
+.data-table td, .data-table th {
+    vertical-align: middle;
+}
+
+/* Form group labels */
+.form-group label {
+    margin-right: 10px;
+}
+
+/* Table headers */
+.data-table th {
+    letter-spacing: 1px;
+}
+
+/* Table cells */
+.data-table td {
+    letter-spacing: 0.5px;
+}
+
+/* Section padding */
+.section {
+    padding: 20px;
+}
+
+/* Report tables */
+.report-content table {
+    width: 100%;
+}
+
+/* Container shadows */
+.container, .form-card, .report-content, .data-table {
+    box-shadow: var(--card-shadow);
+}
+
+/* Absent list table cells */
+#absentTable td {
+    padding: 10px;
+}
+
+/* Font sizes */
+body {
+    font-size: var(--font-size-base);
+}
+
+/* Form inputs */
+.form-card input {
+    width: 200px;
+}
+
+/* Line heights */
+body, .input-field, .button {
+    line-height: 1.5;
+}
+
+/* Absent list table headers */
+#absentTable th {
+    background-color: var(--danger-color);
+    color: #333;
+}
+
+/* Table cell transitions */
+.data-table td {
+    transition: background-color var(--transition-speed) ease;
+}
+
+/* Report paragraphs */
+.report-content p {
+    color: var(--secondary-color);
+}
+
+/* Button sizes */
+.button {
+    min-width: 120px;
+}
+
+/* Main table headers */
+#studentTable th {
+    padding: 12px;
+}
+
+/* Input sizes */
+input[type="text"], input[type="time"] {
+    width: 200px;
+}
+
+/* Checkbox labels */
+.checkbox-label {
+    font-size: 1em;
+}
+
+/* Table cell sizes */
+.data-table td {
+    min-width: 60px;
+}
+
+/* Report table cells */
+.report-content table td {
+    font-size: 0.9em;
+}
+
+/* Select sizes */
+select.input-field {
+    min-width: 80px;
+}
+
+/* Report table headers */
+.report-content table th {
+    font-size: 1em;
+}
+
+/* Form group margins */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Report table rows */
+.report-content table tr {
+    transition: background-color var(--transition-speed) ease;
+}
+
+/* Button margins */
+.button {
+    margin-right: 15px;
+}
+
+/* Absent list table headers */
+#absentTable th {
+    font-size: 1em;
+}
+
+/* Table cell padding */
+.data-table td {
+    padding: 10px;
+}
+
+/* Report headers */
+.report-content h4 {
+    font-size: 1.5em;
+}
+
+/* Input margins */
+.input-field {
+    margin-right: 15px;
+}
+
+/* Main table headers */
+#studentTable th {
+    font-size: 0.9em;
+}
+
+/* Select margins */
+select.input-field {
+    margin-right: 10px;
+}
+
+/* Main table cells */
+#studentTable td {
+    font-size: 0.9em;
+}
+
+/* Button padding */
+.button {
+    padding: 12px 20px;
+}
+
+/* Report tables */
+.report-content table {
+    box-shadow: var(--card-shadow);
+}
+
+/* Table header colors */
+.data-table th {
+    background-color: var(--primary-color);
+}
+
+/* Absent list table headers */
+#absentTable th {
+    background-color: var(--danger-color);
+}
+
+/* Table cell colors */
+td.present, td.absent, td.leave {
+    color: #333;
+}
+
+/* Report headers */
+.report-content h3 {
+    color: var(--primary-color);
+}
+
+/* Button colors */
+.button.primary-button {
+    background-color: var(--primary-color);
+}
+
+/* Report table headers */
+.report-content table th {
+    background-color: var(--secondary-color);
+}
+
+/* Table cell borders */
+.data-table td, .data-table th {
+    border: 1px solid #ccc;
+}
+
+/* Report paragraphs */
+.report-content p {
+    margin-bottom: 15px;
+}
+
+/* Table header padding */
+.data-table th {
+    padding: 12px;
+}
+
+/* Absent list table cells */
+#absentTable td {
+    font-size: 0.9em;
+}
+
+/* Button transitions */
+.button {
+    transition: all var(--transition-speed) ease;
+}
+
+/* Main table rows */
+#studentTable tr {
+    transition: background-color var(--transition-speed) ease;
+}
+
+/* Table cell transitions */
+.data-table td {
+    transition: all var(--transition-speed) ease;
+}
+
+/* Report tables */
+.report-content table {
+    border-radius: var(--border-radius);
+}
+
+/* Input transitions */
+.input-field {
+    transition: all var(--transition-speed) ease;
+}
+
+/* Select transitions */
+.data-table td select {
+    transition: all var(--transition-speed) ease;
+}
+
+/* Button shadows */
+.button {
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Absent list table headers */
+#absentTable th {
+    padding: 12px;
+}

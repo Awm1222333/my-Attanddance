@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <!-- Meta tag for character encoding -->
+    <meta charset="UTF-8">
+    <!-- Meta tag for responsive viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title in English -->
+    <title>Course Attendance System</title>
+    <!-- Link to external CSS file for styling -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for a luxurious look -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header section with logo and title -->
+    <header class="header">
+        <div class="logo">🏫</div>
+        <h1>Princeton Course Attendance System</h1>
+        <p>the most advance student attendance</p>
+    </header>
+
+    <!-- Main container with 3D effect -->
+    <div class="container">
+        <!-- Class selection section -->
+        <section class="class-selection">
+            <h2>Select or Create Class</h2>
+            <div class="form-group">
+                <label for="classSelect">Select Class:</label>
+                <select id="classSelect" class="input-field" onchange="loadClassData()">
+                    <option value="">-- Select Class --</option>
+                </select>
+                <button class="button primary-button" onclick="showNewClassModal()">Create New Class</button>
+            </div>
+        </section>
+
+        <!-- Class details section -->
+        <section class="class-details">
+            <h2>Class Details</h2>
+            <div class="form-group">
+                <label for="month">Month:</label>
+                <select id="month" class="input-field">
+                    <option value="Hamal">Hamal</option>
+                    <option value="Sawr">Sawr</option>
+                    <option value="Jauza">Jauza</option>
+                    <option value="Saratam">Saratam</option>
+                    <option value="Asad">Asad</option>
+                    <option value="Sunbula">Sunbula</option>
+                    <option value="Mizan">Mizan</option>
+                    <option value="Aqrab">Aqrab</option>
+                    <option value="Qaws">Qaws</option>
+                    <option value="Jadi">Jadi</option>
+                    <option value="Dalw">Dalw</option>
+                    <option value="Hoot">Hoot</option>
+                </select>
+                <label for="startTime">Class Start Time:</label>
+                <input type="time" id="startTime" class="input-field">
+                <label for="endTime">Class End Time:</label>
+                <input type="time" id="endTime" class="input-field">
+            </div>
+            <div class="form-group">
+                <label for="speakingTeacher">Speaking Teacher:</label>
+                <input type="text" id="speakingTeacher" class="input-field" placeholder="Enter name">
+                <label for="grammarTeacher">Grammar Teacher:</label>
+                <input type="text" id="grammarTeacher" class="input-field" placeholder="Enter name">
+            </div>
+        </section>
+
+        <!-- Form for adding new students -->
+        <section class="student-form">
+            <h2>Add New Student</h2>
+            <div id="studentForm" class="form-card">
+                <div class="form-group">
+                    <input type="text" id="firstName" class="input-field" placeholder="First Name">
+                    <input type="text" id="fatherName" class="input-field" placeholder="Father's Name">
+                    <input type="text" id="mobile" class="input-field" placeholder="Mobile Number">
+                    <input type="text" id="regNumber" class="input-field" placeholder="Registration Number">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="feesPaid"> Fees Paid
+                    </label>
+                    <input type="text" id="notes" class="input-field" placeholder="Notes">
+                    <button class="button primary-button" onclick="addStudent()">Add Student</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main student table section -->
+        <section class="student-table">
+            <h2>Student List</h2>
+            <div class="form-group button-group">
+                <button class="button primary-button no-print" onclick="saveData()">Save Data</button>
+                <button class="button secondary-button no-print" onclick="copyTable()">Copy Table</button>
+                <button class="button primary-button no-print" onclick="printPage()">Print</button>
+                <button class="button warning-button no-print" onclick="showAbsentList()">Absent List</button>
+                <button class="button success-button no-print" onclick="showReport()">Monthly Report</button>
+                <button class="button danger-button no-print" onclick="resetMonth()">New Month</button>
+            </div>
+            <table id="studentTable" class="data-table">
+                <thead>
+                    <tr>
+                        <th>First Name</th>
+                        <th>Father's Name</th>
+                        <th>Mobile Number</th>
+                        <th>Registration Number</th>
+                        <!-- 30 days for monthly attendance -->
+                        <th>Day 1</th><th>Day 2</th><th>Day 3</th><th>Day 4</th><th>Day 5</th>
+                        <th>Day 6</th><th>Day 7</th><th>Day 8</th><th>Day 9</th><th>Day 10</th>
+                        <th>Day 11</th><th>Day 12</th><th>Day 13</th><th>Day 14</th><th>Day 15</th>
+                        <th>Day 16</th><th>Day 17</th><th>Day 18</th><th>Day 19</th><th>Day 20</th>
+                        <th>Day 21</th><th>Day 22</th><th>Day 23</th><th>Day 24</th><th>Day 25</th>
+                        <th>Day 26</th><th>Day 27</th><th>Day 28</th><th>Day 29</th><th>Day 30</th>
+                        <th>Total Present</th>
+                        <th>Total Absent</th>
+                        <th>Total Leave</th>
+                        <th>Fee Status</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody id="studentBody"></tbody>
+            </table>
+        </section>
+
+        <!-- Absent students list section -->
+        <section id="absentList" class="section">
+            <h2>Absent Students List (5+ Days)</h2>
+            <table id="absentTable" class="data-table">
+                <thead>
+                    <tr>
+                        <th>First Name</th>
+                        <th>Father's Name</th>
+                        <th>Total Absent</th>
+                    </tr>
+                </thead>
+                <tbody id="absentBody"></tbody>
+            </table>
+            <button class="button primary-button no-print" onclick="showMain()">Back to Main</button>
+        </section>
+
+        <!-- Monthly report section -->
+        <section id="report" class="section">
+            <h2>Monthly Report</h2>
+            <div id="reportContent" class="report-content"></div>
+            <button class="button primary-button no-print" onclick="showMain()">Back to Main</button>
+        </section>
+
+        <!-- Modal for creating new class -->
+        <div id="newClassModal" class="modal">
+            <div class="modal-content">
+                <h3>Create New Class</h3>
+                <div class="form-group">
+                    <label for="newClassName">Class Name:</label>
+                    <input type="text" id="newClassName" class="input-field" placeholder="Enter class name">
+                </div>
+                <button class="button primary-button" onclick="createNewClass()">Create</button>
+                <button class="button secondary-button" onclick="closeModal('newClassModal')">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Modal for confirmation dialogs -->
+        <div id="confirmModal" class="modal">
+            <div class="modal-content">
+                <h3>Confirmation</h3>
+                <p id="modalMessage"></p>
+                <button class="button primary-button" onclick="confirmAction()">Confirm</button>
+                <button class="button secondary-button" onclick="closeModal('confirmModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer section -->
+    <footer class="footer">
+        <p>© 2025 Princeton Course Attendance System - All Rights Reserved</p>
+        <p>Designed and Developed by moosa</p>
+    </footer>
+
+    <script>
+        // Initialize classes from localStorage or empty
+        let classes = JSON.parse(localStorage.getItem('classes')) || {};
+        let currentClass = '';
+        const daysInMonth = 30;
+
+        // Function to add a new student
+        function addStudent() {
+            if (!currentClass) {
+                showModal('Please select or create a class first!', null, 'confirmModal');
+                return;
+            }
+            const student = {
+                firstName: document.getElementById('firstName').value,
+                fatherName: document.getElementById('fatherName').value,
+                mobile: document.getElementById('mobile').value,
+                regNumber: document.getElementById('regNumber').value,
+                attendance: Array(daysInMonth).fill(''),
+                feesPaid: document.getElementById('feesPaid').checked,
+                notes: document.getElementById('notes').value,
+                totalPresent: 0,
+                totalAbsent: 0,
+                totalLeave: 0
+            };
+            if (student.firstName && student.fatherName && student.mobile && student.regNumber) {
+                if (!classes[currentClass]) classes[currentClass] = { students: [], details: {} };
+                classes[currentClass].students.push(student);
+                sortStudents();
+                saveData();
+                renderTable();
+                document.getElementById('studentForm').reset();
+            } else {
+                showModal('Please fill all required fields!', null, 'confirmModal');
+            }
+        }
+
+        // Sort students alphabetically
+        function sortStudents() {
+            if (classes[currentClass]) {
+                classes[currentClass].students.sort((a, b) => a.firstName.localeCompare(b.firstName));
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            if (currentClass) {
+                classes[currentClass].details = {
+                    month: document.getElementById('month').value,
+                    startTime: document.getElementById('startTime').value,
+                    endTime: document.getElementById('endTime').value,
+                    speakingTeacher: document.getElementById('speakingTeacher').value,
+                    grammarTeacher: document.getElementById('grammarTeacher').value
+                };
+            }
+            localStorage.setItem('classes', JSON.stringify(classes));
+        }
+
+        // Load class data
+        function loadClassData() {
+            currentClass = document.getElementById('classSelect').value;
+            if (currentClass && classes[currentClass]) {
+                const details = classes[currentClass].details;
+                document.getElementById('month').value = details.month || 'Hamal';
+                document.getElementById('startTime').value = details.startTime || '';
+                document.getElementById('endTime').value = details.endTime || '';
+                document.getElementById('speakingTeacher').value = details.speakingTeacher || '';
+                document.getElementById('grammarTeacher').value = details.grammarTeacher || '';
+                renderTable();
+            } else {
+                resetForm();
+            }
+        }
+
+        // Load classes on page load
+        function loadClasses() {
+            const classSelect = document.getElementById('classSelect');
+            classSelect.innerHTML = '<option value="">-- Select Class --</option>';
+            Object.keys(classes).forEach(className => {
+                const option = document.createElement('option');
+                option.value = className;
+                option.textContent = className;
+                classSelect.appendChild(option);
+            });
+            loadClassData();
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('month').value = 'Hamal';
+            document.getElementById('startTime').value = '';
+            document.getElementById('endTime').value = '';
+            document.getElementById('speakingTeacher').value = '';
+            document.getElementById('grammarTeacher').value = '';
+            document.getElementById('studentBody').innerHTML = '';
+        }
+
+        // Render the main student table
+        function renderTable() {
+            const tbody = document.getElementById('studentBody');
+            tbody.innerHTML = '';
+            if (classes[currentClass]) {
+                classes[currentClass].students.forEach((student, index) => {
+                    student.totalPresent = student.attendance.filter(a => a === 'P').length;
+                    student.totalAbsent = student.attendance.filter(a => a === 'A').length;
+                    student.totalLeave = student.attendance.filter(a => a === 'L').length;
+                    const row = document.createElement('tr');
+                    let attendanceCells = '';
+                    for (let i = 0; i < daysInMonth; i++) {
+                        attendanceCells += `
+                            <td class="${student.attendance[i] === 'P' ? 'present' : student.attendance[i] === 'A' ? 'absent' : student.attendance[i] === 'L' ? 'leave' : ''}">
+                                <select onchange="updateAttendance(${index}, ${i}, this.value)">
+                                    <option value="" ${!student.attendance[i] ? 'selected' : ''}>--</option>
+                                    <option value="P" ${student.attendance[i] === 'P' ? 'selected' : ''}>P</option>
+                                    <option value="A" ${student.attendance[i] === 'A' ? 'selected' : ''}>A</option>
+                                    <option value="L" ${student.attendance[i] === 'L' ? 'selected' : ''}>L</option>
+                                </select>
+                            </td>`;
+                    }
+                    row.innerHTML = `
+                        <td class="${!student.feesPaid ? 'unpaid' : ''}">${student.firstName}</td>
+                        <td>${student.fatherName}</td>
+                        <td class="${student.mobile.length < 10 ? 'invalid-mobile' : ''}">${student.mobile}</td>
+                        <td>${student.regNumber}</td>
+                        ${attendanceCells}
+                        <td>${student.totalPresent}</td>
+                        <td>${student.totalAbsent}</td>
+                        <td>${student.totalLeave}</td>
+                        <td>${student.feesPaid ? 'Paid' : 'Unpaid'}</td>
+                        <td>${student.notes}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                renderAbsentList();
+            }
+        }
+
+        // Update attendance
+        function updateAttendance(studentIndex, dayIndex, status) {
+            classes[currentClass].students[studentIndex].attendance[dayIndex] = status;
+            saveData();
+            renderTable();
+        }
+
+        // Render absent students list
+        function renderAbsentList() {
+            const absentBody = document.getElementById('absentBody');
+            absentBody.innerHTML = '';
+            if (classes[currentClass]) {
+                const absentStudents = classes[currentClass].students.filter(s => s.totalAbsent >= 5);
+                absentStudents.forEach(student => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${student.firstName}</td>
+                        <td>${student.fatherName}</td>
+                        <td>${student.totalAbsent}</td>
+                    `;
+                    absentBody.appendChild(row);
+                });
+            }
+        }
+
+        // Show absent list
+        function showAbsentList() {
+            if (!currentClass) {
+                showModal('Please select a class first!', null, 'confirmModal');
+                return;
+            }
+            document.getElementById('studentTable').style.display = 'none';
+            document.getElementById('studentForm').style.display = 'none';
+            document.getElementById('class-details').style.display = 'none';
+            document.getElementById('class-selection').style.display = 'none';
+            document.getElementById('absentList').classList.add('active');
+            document.getElementById('report').classList.remove('active');
+        }
+
+        // Show monthly report
+        function showReport() {
+            if (!currentClass) {
+                showModal('Please select a class first!', null, 'confirmModal');
+                return;
+            }
+            const reportContent = document.getElementById('reportContent');
+            const details = classes[currentClass].details;
+            let reportHTML = `
+                <h3>Monthly Report for ${details.month}</h3>
+                <p>Speaking Teacher: ${details.speakingTeacher || 'Unknown'}</p>
+                <p>Grammar Teacher: ${details.grammarTeacher || 'Unknown'}</p>
+                <p>Class Time: ${details.startTime} - ${details.endTime}</p>
+                <h4>Student Details</h4>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>First Name</th>
+                            <th>Father's Name</th>
+                            <th>Total Present</th>
+                            <th>Total Absent</th>
+                            <th>Total Leave</th>
+                            <th>Fee Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${classes[currentClass].students.map(s => `
+                            <tr>
+                                <td class="${!s.feesPaid ? 'unpaid' : ''}">${s.firstName}</td>
+                                <td>${s.fatherName}</td>
+                                <td>${s.totalPresent}</td>
+                                <td>${s.totalAbsent}</td>
+                                <td>${s.totalLeave}</td>
+                                <td>${s.feesPaid ? 'Paid' : 'Unpaid'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                <h4>Absent Students (5+ Days)</h4>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>First Name</th>
+                            <th>Father's Name</th>
+                            <th>Total Absent</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${classes[currentClass].students.filter(s => s.totalAbsent >= 5).map(s => `
+                            <tr>
+                                <td>${s.firstName}</td>
+                                <td>${s.fatherName}</td>
+                                <td>${s.totalAbsent}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            reportContent.innerHTML = reportHTML;
+            document.getElementById('studentTable').style.display = 'none';
+            document.getElementById('studentForm').style.display = 'none';
+            document.getElementById('class-details').style.display = 'none';
+            document.getElementById('class-selection').style.display = 'none';
+            document.getElementById('absentList').classList.remove('active');
+            document.getElementById('report').classList.add('active');
+        }
+
+        // Return to main page
+        function showMain() {
+            document.getElementById('studentTable').style.display = 'table';
+            document.getElementById('studentForm').style.display = 'block';
+            document.getElementById('class-details').style.display = 'block';
+            document.getElementById('class-selection').style.display = 'block';
+            document.getElementById('absentList').classList.remove('active');
+            document.getElementById('report').classList.remove('active');
+        }
+
+        // Copy table to clipboard
+        function copyTable() {
+            if (!currentClass) {
+                showModal('Please select a class first!', null, 'confirmModal');
+                return;
+            }
+            const table = document.getElementById('studentTable');
+            const range = document.createRange();
+            range.selectNode(table);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            document.execCommand('copy');
+            window.getSelection().removeAllRanges();
+            showModal('Table copied to clipboard!', null, 'confirmModal');
+        }
+
+        // Print page
+        function printPage() {
+            window.print();
+        }
+
+        // Reset month
+        function resetMonth() {
+            if (!currentClass) {
+                showModal('Please select a class first!', null, 'confirmModal');
+                return;
+            }
+            showModal('Are you sure you want to reset attendance for a new month?', () => {
+                classes[currentClass].students.forEach(student => {
+                    student.attendance = Array(daysInMonth).fill('');
+                    student.totalPresent = 0;
+                    student.totalAbsent = 0;
+                    student.totalLeave = 0;
+                });
+                saveData();
+                renderTable();
+            }, 'confirmModal');
+        }
+
+        // Show modal
+        function showModal(message, callback, modalId) {
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById(modalId).classList.add('active');
+            confirmCallback = callback;
+        }
+
+        // Confirm modal action
+        function confirmAction() {
+            if (confirmCallback) confirmCallback();
+            closeModal('confirmModal');
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            confirmCallback = null;
+        }
+
+        // Show new class modal
+        function showNewClassModal() {
+            document.getElementById('newClassModal').classList.add('active');
+        }
+
+        // Create new class
+        function createNewClass() {
+            const className = document.getElementById('newClassName').value;
+            if (className && !classes[className]) {
+                classes[className] = { students: [], details: {} };
+                saveData();
+                loadClasses();
+                document.getElementById('classSelect').value = className;
+                loadClassData();
+                closeModal('newClassModal');
+                document.getElementById('newClassName').value = '';
+            } else {
+                showModal('Please enter a unique class name!', null, 'confirmModal');
+            }
+        }
+
+        // Load data on page load
+        window.onload = loadClasses;
+    </script>
+</body>
+</html>
